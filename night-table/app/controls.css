@@ -1,0 +1,167 @@
+/* Keep the cards, the decision and the sizing controls in separate ranges. */
+.game .dock {font-variant-numeric:tabular-nums}
+.game .dock .actions .big {
+  font-weight:700;gap:.38em;position:relative;border-radius:.58em;
+  border:1px solid var(--trim);color:#fffaf3;text-shadow:0 1px 3px #081722ba;
+  box-shadow:inset 0 0 0 1px var(--base),inset 0 3px 0 #ffffff44,inset 0 -4px 2px #0002,0 3px 0 var(--base),0 5px 8px #06131d80;
+}
+.game .dock .actions .big.fold {background:linear-gradient(#d15d58,#a23539);--trim:#ee8479;--base:#652127}
+.game .dock .actions .big.mint {background:linear-gradient(#4f9bcc,#265d97);--trim:#82c5f4;--base:#1a395b}
+.game .dock .actions .big.gold {
+  color:#38220c;text-shadow:0 1px #ffe7a88a;--base:#78532a;
+  background:linear-gradient(#ffdf97,#e8ae58);--trim:#ffe6a9;
+  box-shadow:inset 0 0 0 1px #bc823c,inset 0 3px #fff5c5ad,inset 0 -4px #9d572448,0 3px #8f592a,0 5px 11px #010e1d91;
+}
+.game .dock .actions .big b {font:700 1.13em/1 Arial,sans-serif}
+.game .dock .actions .big svg {width:1.06em;height:1.06em;stroke-width:2.5}
+.game .dock .actions .big:active:enabled {translate:0;transform:translateY(2px)}
+.game .dock .actions .confirm {grid-column:span 2;white-space:normal}
+.game .dock :is(button,input):focus-visible {outline:2px solid #ffdf89;outline-offset:1px}
+.game .dock :is(.limits,.raisePicker) input[type=range] {
+  appearance:none;cursor:pointer;border:0;margin:0;padding:0;touch-action:pan-y;
+  background:linear-gradient(to right,#f3cb78 var(--filled),#0a1724 var(--filled)) center/100% 6px no-repeat;
+}
+.game .dock input[type=range]::-webkit-slider-thumb {
+  appearance:none;background:linear-gradient(#fff1b9,#dca24d);
+  width:1.18em;height:1.18em;border:1px solid #ffdf91;border-radius:50%;
+  box-shadow:0 1px 3px #0009,inset 0 0 0 2px #a66d285e;
+}
+@media(min-width:760px) and (min-height:535px) and (min-aspect-ratio:6/5){
+  .game .dock {
+    --decision:8.15cqh;--decision-space:1.94cqh;
+    --hud-shadow:inset 0 1px #ffffff18,0 3px 6px #00102266;
+  }
+  /* Sizing occupies the left bay. Keep the decision row centered and
+     reserve the two right bays for the best hand and chat, on every turn. */
+  .game .dock .actionBox {left:29.45%;width:42.7%}
+  .game .dock .actions {grid-template-columns:.83fr 1.06fr 1.23fr;gap:.85cqw}
+  .game .dock .actions .big {min-width:0;line-height:1.15;padding:0 .1em;font-size:max(14px,min(1.41cqw,2.63cqh))}
+  .game .dock .actionBox:before,.game .dock .actions:before {
+    content:"";position:absolute;inset:-1.12cqh -.7cqw -1.3cqh;z-index:-1;
+    background:var(--hud-glass);border:1px solid var(--hud-line);box-shadow:var(--hud-shadow);border-radius:1.1cqw;
+  }
+  .game .dock .actionBox:before {display:none}
+  .game .dock .quickActions:before {display:block;inset:-2.96cqh 103% -1.3cqh auto;width:62.5%}
+  .game .dock :is(.customize,.callWarning) {left:auto;right:103%;width:62.5%}
+  .game .dock .quickActions:not(:has(.raisePicker)):before {inset-block-start:-1.12cqh}
+  .game .dock .presets,.game .dock .raisePicker {
+    position:absolute;display:flex;right:104.45%;width:59.6%;gap:.4cqw;
+  }
+  .game .dock .presets {top:-2.1cqh;height:6.05cqh}
+  .game .dock .presets:not(:has(button)){top:0;height:100%}
+  .game .dock .presets>span {white-space:normal;font-size:max(12px,min(1.1cqw,2cqh))}
+  .game .dock .actionBox .presets button {
+    line-height:1.12;gap:.2cqh;padding:0;min-width:0;white-space:nowrap;
+    background:var(--hud-btn);border-color:var(--hud-line);
+    box-shadow:inset 0 1px #ffffff26,0 2px 3px #06182880;
+  }
+  .game .dock .actionBox .presets button.shove {background:linear-gradient(#994839,#5b2430);border-color:#e78a6d}
+  .game .dock .actionBox .presets small {font-size:clamp(10px,min(.97cqw,1.8cqh),19px)}
+  .game .dock .actionBox .presets strong {color:var(--cash);font-size:max(12px,min(1.24cqw,2.12cqh));font-weight:700}
+  .game .dock .actionBox .presets strong.sixDigits {font-size:max(10px,min(1.04cqw,1.95cqh))}
+  .game .dock .actionBox .presets .shove strong {color:#ffe7ce}
+  .game .dock .actionBox .presets button:hover:enabled {border-color:#ffe6a5}
+  .game .dock .raisePicker {height:3.7cqh;bottom:-.34cqh;align-items:center;gap:.48cqw}
+  .game .dock .raisePicker button {
+    height:100%;aspect-ratio:1;border:1px solid var(--hud-line);border-radius:.4cqw;
+  }
+  .game .dock .raisePicker button svg {width:1.07em;height:1.07em}
+  .game .dock .raisePicker input[type=range] {flex:1;min-width:0;height:100%;width:0}
+  .game .dock .raisePicker input[type=number] {
+    height:100%;padding:0 2px;width:30%;min-width:0;appearance:textfield;
+    text-align:center;font-size:max(12px,min(1.11cqw,2cqh));color:#ffe3a1;
+    border:1px solid var(--hud-line);border-radius:.4cqw;
+  }
+  .game .dock .bestFive {
+    position:absolute;bottom:.65%;left:74.05%;width:13.85%;height:12.38%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.63cqh;
+    box-shadow:var(--hud-shadow);background:var(--hud-glass);border:1px solid var(--hud-line);border-radius:.94cqw;
+  }
+  .game .dock .bestFive b {
+    width:92%;display:flex;align-items:center;justify-content:center;gap:.36em;
+    color:var(--cash);line-height:1.2;font-size:max(12px,min(1.13cqw,2cqh));white-space:nowrap;
+  }
+  .game .dock .bestFive b span {
+    color:#d6e2ee;overflow:hidden;text-overflow:ellipsis;font-size:.86em;
+    padding-right:.53em;margin-right:.12em;border-right:1px solid #7892aa88;
+  }
+  .game .dock .bestFive b svg {width:1.04em;height:1.04em;fill:#ddb059;flex-shrink:0}
+  .game .dock .bestFive>div {display:flex;font-size:min(2.17cqw,4.61cqh);gap:.135em}
+  .game .dock .bestFive .card {border-radius:.13em;box-shadow:0 1px 1px #06111e70}
+  .shell:has(.game) .roomChat {right:max(16px,1.4vw,env(safe-area-inset-right));bottom:1.7dvh;gap:1.35dvh}
+  .shell:has(.game) .roomChat .chatPanel {bottom:12.6dvh;width:min(338px,39vw)}
+  .roomChat .quickFaces button {width:min(2.7vw,4.85dvh);height:min(2.7vw,4.85dvh);font-size:min(1.8vw,3.2dvh)}
+  .roomChat .chatToggle {width:clamp(30px,5.3dvh,50px);height:clamp(30px,5.3dvh,50px)}
+  .game .dock .settled,.game .dock .waiting,.game .dock .showHands {left:26.7%;width:46.6%}
+}
+@media(min-width:760px) and (min-height:535px) and (min-aspect-ratio:6/5) and (max-width:1080px){
+  .roomChat .quickFaces,.game .dock .actions .big:has(b) svg,.game .dock .bestFive b svg {display:none}
+  .game .dock .actions .big:has(b) {flex-direction:column;gap:1px}
+  .game .dock .bestFive b span {max-width:50%}
+  .game .dock .actionBox .presets strong.sixDigits {font-size:9.7px}
+}
+@media(max-width:759px), (max-height:534px), (aspect-ratio < 6/5){
+  .game .dock:has(.actionBox) .dockTop .turnSeconds {font-size:15px;line-height:1.6}
+  .game .dock:has(.actionBox) .turnSeconds:not(.danger) {background:#245254;color:#adffde}
+  .game .dock .presets small {font-size:clamp(11px,3.15vw,13px);white-space:nowrap}
+  .game .dock .presets .quickHint {font-weight:500;color:#bbcbda}
+  .game .dock .presets button.shove {background:linear-gradient(#523741,#332333)}
+  .game .dock .presets .shove .quickHint {color:inherit;font-weight:inherit}
+  .game .dock .presets .shove:before {display:none}
+  .game .dock .actions .big:has(b) {flex-direction:column;gap:1px;line-height:1.05;font-size:14px}
+  .game .dock .actions .big b {font-size:1.29em}
+  .game .dock .actions .big.fold svg {display:none}
+  .game .dock .presets strong.sixDigits {font-size:clamp(12px,3.8vw,17px)}
+  .game .arena .board .stage {gap:.55em;align-items:center}
+  .game .arena .board .stage b {font-size:1em;line-height:1.04}
+  .game .play {padding-block:12px 22px}
+  .game .arena .seat:not(.mine) .badge {width:calc(var(--badge) * .94)}
+}
+@media (orientation:portrait) {
+  .game .dock:has(.actionBox) .dockTop {
+    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  }
+  .game .dockTop>button {justify-self:end}
+  .game .dockTop .turnSeconds {font-size:14px}
+
+  /* Use the two toolbar slots for the limits while editing. Keep the number,
+     stepper and slider in a single row so the table never jumps. */
+  .game .dock:has(.customize) {position:relative}
+  .game .dock:has(.customize) .dockTop {display:flex;justify-content:center}
+  .game .dock:has(.customize) .dockTop>:is(.seatMenu,button) {display:none}
+  .game .dock:has(.customize) .dockTop>span {max-width:43%}
+  .game .dock .customize {align-items:center;padding:0 7px 0 2px;gap:12px}
+  .game .customize .amountEditor button {flex:none;width:44px;height:44px;border-radius:10px}
+  .game .customize .amountEditor input[type=number] {flex:none;width:72px;height:43px;font-size:18px}
+  .game .customize .limits {display:contents}
+  .game .customize .limits>div {
+    position:absolute;top:2px;left:max(11px,50% - 265px);right:max(11px,50% - 265px);pointer-events:none;
+  }
+  .game .customize .limits button {
+    pointer-events:auto;min-height:44px;padding-inline:6px;font-size:14px;line-height:1.15;
+  }
+  .game .customize .limits input[type=range] {flex:1;width:0;height:44px}
+  .game .customize .limits input[type=range]::-webkit-slider-thumb {width:24px;height:24px}
+  .game .customize .limits input[type=range]::-moz-range-thumb {width:22px;height:22px;border-radius:50%}
+}
+@media (orientation:portrait) and (max-height:740px) {
+  .game .customize .limits>div {top:0;left:6px;right:6px}
+  .game .customize .limits button {min-height:39px;font-size:13px}
+}
+@media (max-width:355px) {
+  .game .arena .board .stage {font-size:11px;gap:.3em}
+  .game .arena .board .stage b {padding-inline:.45em}
+  .game .customize .limits button {font-size:12px;padding-inline:3px}
+  .game .dock .customize {gap:8px}
+}
+@media (orientation:portrait) and (max-height:635px) {
+  .game .customize .amountEditor button,.game .customize .amountEditor input[type=number] {height:40px}
+}
+@media(min-width:520px) and (max-height:534px) and (orientation:landscape) {
+  .game .dock .actions .confirm {grid-column:2}
+  .game .dock .presets small {font-size:12px}
+  .game .dock .customize .amountEditor button {width:42px;min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  .game *,.game *:before,.game *:after {animation:none!important;transition:none!important}
+}

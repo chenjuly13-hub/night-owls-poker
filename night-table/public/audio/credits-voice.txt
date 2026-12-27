@@ -1,0 +1,28 @@
+夜猫德州 · 角色英语动作语音
+
+LibriVox 真人朗读，原始录音在美国属于公有领域。
+https://librivox.org/pages/public-domain/
+原声片段经裁剪、均衡和动态处理，部分片段调整节奏、添加短混响，转为 16 kHz 单声道 PCM。
+男女声 All in 均为连续原声。
+旧版浏览器客户端所用的 say-*.mp3 为女声同源录音的转码版本。
+
+全下女声 · TriciaG
+取自 Four Girls at Chautauqua 第 11 章 Heart Touches。连续节选，保留原速和原音高。
+https://librivox.org/four-girls-at-chautauqua-by-isabella-alden-aka-pansy/
+https://archive.org/download/four_girls_at_chautauqua_tg_librivox/fourgirlsatchautauqua_11_pansy_64kb.mp3
+
+其他动作女声 · Lee Ann Howlett
+过牌、加注分别取自 The Golden Bowl 第 1 部第 6 章、第 4 部第 28 章。
+https://librivox.org/the-golden-bowl-by-henry-james/
+跟注、下注分别取自 In a Bishop’s Carriage 第 8、5 章。
+https://archive.org/details/in_bishops_carriage_1001_librivox
+弃牌取自 The Mill on the Floss 第 49 段。
+https://librivox.org/the-mill-on-the-floss-by-george-eliot/
+
+男声 · John Greenman
+过牌、跟注取自 The Boys Life of Mark Twain 第 44、23 段。
+https://librivox.org/the-boys-life-of-mark-twain/
+下注、全下取自 Following the Equator 第 57、27 段。
+https://librivox.org/following-the-equator-by-mark-twain/
+加注、弃牌取自 Newspaper Articles by Mark Twain 第 11、117 段。
+https://librivox.org/newspaper-articles-by-mark-twain/

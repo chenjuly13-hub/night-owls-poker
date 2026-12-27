@@ -1,0 +1,285 @@
+.shortPrompt{display:none}
+.blinds i {font-style:normal}
+@media (max-width:759px), (max-height:534px), (aspect-ratio < 6/5) {
+  .shell:has(.game){
+    --edge:clamp(6px,2vw,16px);
+  }
+  .game {
+    --quick:clamp(52px,7.1svh,63px);
+    --decision:clamp(48px,6.2svh,56px);
+    --space:clamp(9px,1.5svh,15px);
+    --top-safe:env(safe-area-inset-top,0px);
+    --badge:clamp(66px,21vw,100px);
+    --table-width:min(80vw,480px);
+    padding-top:calc(57px + var(--top-safe));
+    height:100dvh;
+    min-height:545px;
+    grid-template-rows:minmax(0,1fr) auto;
+  }
+  .shell:has(.game) :is(.gameTop,.tools) {
+    gap:4px;
+    top:calc(9px + env(safe-area-inset-top,0px));
+  }
+  .shell:has(.game) :is(.tool,.gameTop .mode) {
+    color:white;
+    text-shadow:0 1px 4px #203c6880;
+  }
+  .shell:has(.game) .tool {min-width:39px;height:40px;padding:0 6px}
+  .shell:has(.game) .tool span {display:none}
+  .shell:has(.game) .tool svg {filter:drop-shadow(0 1px 3px #23406470)}
+  .shell:has(.game) .gameTop .mode {
+    display:flex;
+    align-items:center;
+    font-size:clamp(12px,3.25vw,15px);
+    padding:0 1px;
+    white-space:nowrap;
+  }
+  .gameTop .mode .timeLeft {color:#f5faff;margin-left:4px;padding-left:5px}
+  .gameTop .mode .timeLeft.ending {color:#ffefc6}
+  .shell:has(.game) .gameTop:not(:has(.dissolveRoom)) .mode .blinds {
+    display:inline;
+    margin-left:4px;padding-left:5px;border-left:1px solid #ffffff66;
+    color:inherit;
+  }
+  .shell:has(.game) .gameTop .dissolveRoom {
+    color:#fff6f2;background:#753f553b;border-color:#fff7;
+    min-height:34px;padding:0 10px;font-size:13px;
+  }
+
+  .game .play {
+    min-height:0;grid-template:100% / 100%;padding:12px 0 22px;
+    container-type:size;--table-width:min(80cqw,68cqh,480px);
+    --badge:clamp(66px,calc(var(--table-width) * .255),102px);
+  }
+  .game .arena {
+    width:var(--table-width);max-height:760px;
+  }
+  /* The badge is the anchor. Dealing, folding and showing a tag cannot move it. */
+  .game .seat {left:var(--seat-x);top:var(--seat-y)}
+  .game .seat .badge:after {content:"";position:absolute;inset:-5px 0}
+  .game .pad {left:var(--bet-x);top:var(--bet-y)}
+  .game .seat .badge {
+    width:var(--badge);height:clamp(33px,9.35vw,43px);gap:4px;
+    border-radius:32px;padding:2px 5px 2px 2px;color:#fff;
+  }
+  .game .badge .avatar {width:34%;filter:saturate(.74)}
+  .game .badge small {display:none}
+  .game .who {line-height:1.21;flex:1}
+  .game .who b {font-size:clamp(10px,2.84vw,13px);font-weight:600;letter-spacing:-.02em}
+  .game .who .longName {font-size:clamp(10px,2.65vw,12px)}
+  .game .who span {font-size:clamp(11px,3.3vw,15px)}
+  .game .dealer {
+    bottom:-4px;left:0;width:16px;height:16px;
+    color:#354859;
+    font:800 11px/1 system-ui;
+  }
+  .game .seat .hand {position:absolute;bottom:92%;margin:0;gap:.09em}
+  .game .seat:not(.mine) .hand {font-size:clamp(14px,min(4.3vw,3.72cqh),21px)}
+  .game .seat:not(.mine) .hand.exposed {font-size:clamp(20px,min(6.4vw,4.58cqh),28px);bottom:103%}
+  .game .seat .hand .card:first-child {rotate:-4deg}
+  .game .seat .hand .card:last-child {rotate:4deg}
+  .game .mine {--my-width:clamp(103px,29vw,130px);--my-height:clamp(41px,11.8vw,53px)}
+  .game .seat.mine .badge {width:var(--my-width);height:var(--my-height);gap:8px}
+  .game .mine .avatar {width:38%}
+  .game .mine .who span {font-size:16px}
+  .game .mine .hand {font-size:clamp(33px,min(11.7vw,5.5svh),54px);bottom:96%}
+  .game .tag {
+    top:calc(100% - 1px);font-size:clamp(10px,min(2.85vw,2.36cqh),13px);
+    min-width:39px;padding:1px 7px;line-height:1.32;
+    background:#295568;color:#fff;
+  }
+  .game .seat.active .tag {background:#defff5;color:#115c55}
+  .game .mine.active .tag {display:none}
+  .game .tag.calling {background:#216960}
+  .game .tag.betting,.game .winner .tag {color:#613819;background:#ffdfa9}
+  .game .folded .badge {opacity:.8;filter:grayscale(.7)}
+
+  .game .board {top:50%;gap:clamp(6px,1.2svh,13px);text-shadow:0 1px 3px #15403e96}
+  .game .pot {gap:7px}
+  .game .pot :is(.stack,b) {font-size:clamp(20px,5.8vw,26px)}
+  .game .flop {font-size:min(calc(var(--table-width) * .083),32px);text-shadow:none}
+  .game .stage {font-size:clamp(12px,3.5vw,15px)}
+  .game .pile {padding:2px 6px 2px 3px;font-size:12px}
+
+  /* Stable height across betting, watching and showdown. */
+  .game .dock {
+    width:100%;padding:4px max(11px,calc(50% - 265px)) max(16px,env(safe-area-inset-bottom));
+    border-radius:24px 24px 0 0;
+  }
+  .game .dockTop {height:40px;margin:0 0 6px;gap:4px;font-size:14px}
+  .game .dockTop button {gap:4px;padding:6px 3px}
+  .game .seatMenu b {border-radius:18px;font-size:12px;padding:4px 8px}
+  .widePrompt {display:none}
+  .shortPrompt {display:inline}
+  .shortPrompt:before {
+    content:"";display:inline-block;width:8px;height:8px;
+    background:#329589;border-radius:50%;vertical-align:2px;margin-right:5px;
+  }
+  .game .presets {border:1px solid;gap:0;overflow:hidden}
+  .game .presets button {
+    border-radius:0;box-shadow:none;padding:2px;min-width:0;position:relative;
+  }
+  .game .presets button+button:before {
+    content:"";position:absolute;left:0;top:19%;bottom:19%;width:1px;
+  }
+  .game .presets strong {font-size:clamp(16px,5vw,21px);letter-spacing:-.02em}
+  .game .presets .stack {display:none}
+  .game .presets button:active:enabled {transform:none}
+  .game .dock button:disabled {opacity:.64}
+  .game .actions {grid-template-columns:.86fr 1.18fr 1.15fr;gap:8px}
+  .game .dock .big {font-size:clamp(16px,4.6vw,20px);padding:0 3px;line-height:1.25}
+  .game .dock .custom {font-size:clamp(14px,4vw,18px)}
+  .game .actions .custom svg {display:block;width:16px}
+  .game .limits input {accent-color:#248577}
+  .game .dock .quiet {box-shadow:none}
+  .game .wins {overflow-wrap:anywhere;min-width:0;max-height:calc(var(--action) - 12px);text-wrap:balance}
+  .game .dock .settled {gap:6px}
+}
+@media (max-width:380px) {
+  .shell:has(.game) :is(.gameTop,.tools) {gap:1px}
+  .shell:has(.game) .tool {min-width:33px;padding:0 5px}
+  .shell:has(.game) .gameTop .mode {font-size:12px}
+  .game .seat .badge {gap:3px;padding-right:3px}
+  .game .seat .badge .avatar {width:32%}
+  .game .dock {padding-inline:7px}
+  .game .actions {gap:5px}
+  .game .actions .custom svg {display:none}
+  .game .dockTop {font-size:13px;padding:0}
+}
+@media (max-width:355px) {
+  .blinds i {display:none}
+}
+@media (max-width:350px) {
+  .game .dock .settled {font-size:13px}
+  .game .dealControls .quiet {padding:8px}
+}
+@media (max-width:759px) and (max-height:740px), (aspect-ratio < 6/5) and (max-height:740px) {
+  .game {--quick:47px;--decision:45px;--space:8px;padding-top:calc(49px + var(--top-safe))}
+  .game .seat.pos4 {top:9.5%}
+  .game .seat .badge {height:32px}
+  .game .seat .badge .avatar {max-width:26px}
+  .game .mine {--my-height:39px}
+  .game .mine .badge .avatar {max-width:33px}
+  .game .mine .who span {font-size:14px}
+  .game .seat:not(.mine) .hand.exposed {font-size:20px}
+  .game .board {gap:4px}
+  .game .pot :is(.stack,b) {font-size:18px}
+  .game .dock {padding-block:1px max(9px,env(safe-area-inset-bottom))}
+  .game .dockTop {height:36px;margin-bottom:3px}
+  .game .dock .presets button {gap:1px}
+}
+@media (max-width:759px) and (max-height:635px), (aspect-ratio < 6/5) and (max-height:635px) {
+  .game {--quick:43px;--decision:42px;--space:7px}
+  .game .seat:not(.mine) .hand:has(.back) {display:flex;font-size:12px}
+  .game .seat:not(.mine) .hand.exposed {font-size:18px}
+  .game .mine .hand {font-size:28px}
+  .game .seat .badge {height:30px}
+  .game .mine {--my-height:35px}
+  .game .mine .badge .avatar {max-width:29px}
+  .game .tag {font-size:10px;line-height:1.1}
+  .game .pile {font-size:11px}
+  .game .stage,.game .stage b {font-size:11px}
+  .game .flop {font-size:min(calc(var(--table-width) * .083),32px)}
+  .game .board {gap:3px}
+}
+@media (aspect-ratio < 6/5) {
+  /* The bottom controls can grow independently of the viewport. Leave space
+     for both the top action labels and the hero wager on a short felt. */
+  .game .play .arena .board {top:46.5%;gap:clamp(5px,4cqh - 14px,min(1svh,10px))}
+  .game .play .arena .board .flop {
+    flex-wrap:wrap;justify-content:center;gap:.18em .13em;width:3.42em;
+    font-size:min(calc(var(--table-width) * .128),8cqh,46px);
+  }
+}
+@media (aspect-ratio < 6/5) and (max-height:740px) {
+  .game .play .arena .board {gap:4px}
+  .game .play .arena .board .flop {font-size:min(calc(var(--table-width) * .124),40px)}
+}
+@media (aspect-ratio < 6/5) and (max-height:635px) {
+  .game .play .arena .board {top:47%;gap:3px}
+  .game .play .arena .board .flop {gap:.14em .12em;font-size:min(calc(var(--table-width) * .118),36px)}
+}
+@media (orientation:portrait) {
+  .game .arena .board .pot {padding-inline:6px;gap:4px;font-size:14px;letter-spacing:0}
+  .game .arena .board .pot :is(.stack,b) {font-size:clamp(15px,calc(var(--table-width) * .07),24px)}
+}
+@media (max-width:355px), (orientation:portrait) and (max-height:680px) {
+  .game .pad {left:var(--short-bet-x,var(--bet-x))}
+  .game .pile {line-height:1.25;padding-block:1px}
+}
+@media (orientation:portrait) and (max-height:635px) {
+  .game .pile {padding-block:0}
+}
+/* Short landscape phones put the controls beside the table. */
+@media (min-width:520px) and (max-height:534px) and (orientation:landscape) {
+  .shell:has(.game) :is(.gameTop,.tools) {top:3px}
+  .shell:has(.game) .tool span {display:none}
+  .shell:has(.game) .tool {height:36px}
+  .game {
+    --quick:clamp(86px,26svh,115px);
+    --decision:clamp(84px,25svh,108px);
+    --space:9px;
+    --table-width:58vw;
+    --badge:clamp(65px,9.7vw,90px);
+    min-height:320px;
+    padding:40px 1.6vw 0 0;
+    grid-template:100% / minmax(0,1fr) 36vw;
+    background-position:center 26%;
+  }
+  .game .play {
+    padding:20px 0 23px;container-type:normal;
+    --table-width:58vw;--badge:clamp(65px,9.7vw,90px);
+  }
+  .game .pad {left:var(--wide-bet-x,var(--bet-x));top:var(--wide-bet-y,var(--bet-y))}
+  .game .seat.pos4 {top:calc(var(--seat-y) + 6px)}
+  .game .arena {padding:6px}
+  .game .seat .badge {height:clamp(25px,7.5svh,34px);gap:3px;padding:1px 3px}
+  .game .seat .badge .avatar {width:30%;max-width:6.4svh}
+  .game .seat .who {line-height:1.09}
+  .game .seat .who b {font-size:clamp(10px,2.6svh,12px)}
+  .game .seat .who span {font-size:clamp(10px,2.9svh,13px)}
+  .game .tag {font-size:10px;line-height:1.1;min-width:30px}
+  .game .pad:has(.pile)+.seat:not(.active) .tag:not(.allin) {display:none}
+  .game .seat:not(.mine) .hand:has(.back) {display:flex;font-size:3.1svh}
+  .game .seat:not(.mine) .hand.exposed {font-size:4.2svh}
+  .game .seat.mine .hand {font-size:6.9svh}
+  .game .mine {--my-width:clamp(86px,13.6vw,105px);--my-height:clamp(27px,8.6svh,39px)}
+  .game .seat .dealer {width:13px;height:13px;font-size:9px}
+  .game .play .arena .board {top:50%;gap:2px}
+  .game .board .pot {font-size:12px;line-height:1.15}
+  .game .pot :is(.stack,b) {font-size:15px}
+  .game .play .arena .board .flop {flex-wrap:nowrap;width:auto;gap:.1em;font-size:min(7.4svh,4.9vw)}
+  .game .stage,.game .stage b {font-size:11px}
+  .game .pile {font-size:11px;line-height:1.3;padding-block:1px}
+  .game .pile .stack {font-size:12px}
+  .game .dock {
+    padding:6px 9px 11px;
+    align-self:center;
+    border-radius:18px;
+    margin-bottom:8px;
+  }
+  .game .dockTop {height:auto;margin:0 0 8px;flex-wrap:wrap;gap:1px;padding:0}
+  .game .dockTop button {font-size:12px;min-height:29px;padding:0 2px}
+  .game .dockTop svg {width:14px}
+  .game .dockTop>span {order:3;width:100%;text-align:center;font-size:13px}
+  .game .presets,.game .customize {display:grid;grid-template-columns:1fr 1fr;border-radius:14px}
+  .game .presets>span {grid-column:1/-1}
+  .game .presets button {padding:2px;gap:1px}
+  .game .presets button:nth-child(3):before {display:none}
+  .game .presets button:nth-child(n+3) {border-top:1px solid #d2dfed}
+  .game .presets small,.game .limits button,.game .dock .confirm small {font-size:12px}
+  .game .presets strong {font-size:17px}
+  .game .actions {grid-template-columns:.8fr 1.25fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:6px}
+  .game .dock .actions .big {height:100%;font-size:15px}
+  .game .actions .custom {grid-column:1/-1}
+  .game .actions:has(.confirm) {grid-template-rows:1fr}
+  .game .actions .confirm {grid-column:2}
+  .game .customize {padding:3px 8px;grid-template-columns:1fr;gap:2px}
+  .game .amountEditor {justify-content:space-between}
+  .game .amountEditor input[type=number] {height:32px}
+  .game .dock .settled,.game .dock .waiting {flex-direction:column;justify-content:center}
+  .game .dock .wins {max-height:calc(var(--action) - 65px);font-size:14px}
+  .game .showHands {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game .showHands b,.game .showHands.crowded b {font-size:13px}
+}
+

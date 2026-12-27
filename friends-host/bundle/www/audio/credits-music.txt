@@ -1,0 +1,22 @@
+夜猫德州 · 背景音乐与筹码音效
+
+背景音乐  lounge.mp3
+《Bossa Antigua》由 Kevin MacLeod 创作，原作编号 USUAN1700069。
+https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1700069
+原曲采用 Creative Commons Attribution 4.0 International 授权。
+https://creativecommons.org/licenses/by/4.0/
+游戏版截取 32 小节，对循环接点做交叉淡化，转为 MP3。
+
+全下音乐  allin.mp3
+《Private Eye》由 Kevin MacLeod（incompetech.com）创作，原作编号 USUAN1100767。
+https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100767
+原曲采用 Creative Commons Attribution 4.0 International 授权。
+https://creativecommons.org/licenses/by/4.0/
+游戏版节选、重排、交叉淡化、调整增益和采样率后转为 MP3 循环。
+
+筹码音效  chips.mp3、chips-large.mp3、chips-allin.mp3
+原录音《Poker chips.wav》由 Warrick_Lendon 将真实筹码落在一起录制。
+https://freesound.org/people/Warrick_Lendon/sounds/542642/
+原录音采用 CC0 1.0 Universal 公开。
+https://creativecommons.org/publicdomain/zero/1.0/
+游戏版选取不同落点，剪切并叠加多段实录，微调速度、频响和音量后转为 MP3。

@@ -1,0 +1,142 @@
+/* Two underlaid plumes leave the face, name, chips and buttons unobstructed. */
+.game .arena .badge.pushed {isolation:isolate;overflow:visible}
+.game .allInFire {
+  position:absolute;inset:0;pointer-events:none;z-index:-2;
+  --flame-width:36%;--flame-height:154%;--flame-edge:-20%;--flame-bottom:0%;
+}
+.game .allInFire:before {
+  content:"";position:absolute;inset:-45% -39% -20%;
+  background:radial-gradient(ellipse,#ffcc51c9 11%,#ff580ea6 37%,#f32a0e45 52%,transparent 70%);
+}
+.game .allInFire svg {
+  position:absolute;bottom:var(--flame-bottom);width:var(--flame-width);
+  height:var(--flame-height);overflow:visible;
+}
+.game .allInFire svg:first-child {left:var(--flame-edge)}
+.game .allInFire svg:last-child {right:var(--flame-edge);scale:-1 1}
+.game .allInFire .firePlume {transform-origin:65% 99%}
+.game .arena .seat .tag.allin {
+  color:#fff5ce;background:linear-gradient(#e15c21,#a52317);
+  border:1px solid #ffab53;box-shadow:0 0 8px #ff430b9e,inset 0 1px #ffb76080;
+}
+@media(min-width:760px) and (min-height:535px) and (min-aspect-ratio:6/5){
+  .game .arena .seat:not(.mine) .allInFire {
+    --flame-width:72%;--flame-height:115%;--flame-edge:-22%;--flame-bottom:21%;
+  }
+  .game .arena .seat:not(.mine)[data-edge=top] .allInFire {--flame-height:104%}
+  .game .arena .seat:not(.mine) .allInFire:before {inset:-44% -50% -13%}
+  .game .arena .seat .badge.pushed :is(.who,.avatar) {
+    border-color:#ffc462;box-shadow:0 0 0 1px #dc4714,0 0 .58em #ff9c24,inset 0 0 .35em #e5451440;
+  }
+}
+@media (max-width:759px), (max-height:534px), (aspect-ratio < 6/5) {
+  .game .arena .seat .badge.pushed {
+    border-color:#ffc16c;box-shadow:0 0 0 1px #d54219,0 0 12px #f96218c4;
+  }
+  .game .arena .seat .badge.pushed:before {
+    content:'';position:absolute;inset:0;z-index:-1;background:inherit;border-radius:inherit;
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .game .allInFire {animation:ignite .3s ease-out both}
+  .game .allInFire .firePlume {animation:kindle .83s ease-in-out infinite}
+  .game .allInFire svg:last-child .firePlume {animation-duration:1.07s;animation-delay:-.38s}
+  .game .allInFire .fireEmbers {animation:embers 1.08s ease-out infinite}
+  .game .allInFire svg:last-child .fireEmbers {animation-duration:1.31s;animation-delay:-.61s}
+  @keyframes ignite {
+    0% {opacity:0;transform:scale(.8,.35) translateY(50%)}
+    62% {opacity:1;transform:scale(1.09,1.13)}
+    100% {opacity:1;transform:scale(1)}
+  }
+  @keyframes kindle {
+    0%,100% {transform:scale(1,.93) skewX(1deg);opacity:.94}
+    23% {transform:scale(1.02,1.06) skewX(-2.2deg);opacity:1}
+    44% {transform:scale(.94,.9) skewX(3deg);opacity:.88}
+    71% {transform:scale(1,1.03) skewX(.4deg);opacity:1}
+    85% {transform:scale(1.06,.96) skewX(-1deg);opacity:.96}
+  }
+  @keyframes embers {
+    0% {opacity:0;transform:translate(6%,24%)}
+    18% {opacity:1}
+    58% {opacity:.91;transform:translate(-2%,0)}
+    100% {opacity:0;transform:translate(3%,-27%)}
+  }
+}
+
+/* Keep the entire effect behind the winner. No new timers or layout reads. */
+.game .seat.winner .badge {overflow:visible;isolation:isolate}
+.game .seat.winner .badge:before {content:none}
+.prize {display:none}
+@media(prefers-reduced-motion:no-preference){
+  .prize {
+    --spread:1;--length:.9s;
+    position:absolute;display:block;inset:0;pointer-events:none;z-index:-1;
+  }
+  .prize[data-tier="2"] {--spread:1.12;--length:1.15s}
+  .prize[data-tier="3"] {--spread:1.19;--length:1.45s}
+  .prize[data-tier="4"] {--spread:1.29;--length:1.67s}
+  .prize .prizeShower {
+    position:absolute;left:50%;bottom:26%;width:254%;height:auto;translate:-50% 0;
+    transform-origin:50% 100%;animation:goldenArc var(--length) ease-out var(--arrival) both;
+  }
+  .prize[data-tier="4"] .prizeShower {width:319%}
+  .game .seat.mine .prize[data-tier="4"] .prizeShower {width:350%}
+  @keyframes goldenArc {
+    0% {opacity:0;transform:scale(.77,.22)}
+    16% {opacity:.94}
+    38% {opacity:1;transform:scale(1)}
+    65% {opacity:.68}
+    100% {opacity:0;transform:translateY(-8%) scale(1.13,1.06)}
+  }
+  .prize:before,.prize:not([data-tier="1"]):after,.prize .prizeSparks {
+    position:absolute;left:50%;top:50%;translate:-50% -50%;width:185%;height:calc(140% + 3em);
+    opacity:0;animation:prizeBurst var(--length) ease-out var(--arrival);
+  }
+  .prize:before {
+    content:"";background:radial-gradient(ellipse,#ffb13a00 20%,#ffdc798a 37%,#ffb63736 49%,transparent 69%);
+  }
+  .prize:not([data-tier="1"]):after {
+    content:"";background:repeating-conic-gradient(#ffdb844f,transparent 7deg 18deg);
+    mask:radial-gradient(ellipse,#000 16%,transparent 67%);animation-name:prizeRays;
+  }
+  .prize .prizeSparks {animation-name:prizeStars}
+  .prize .encore .prizeSparks {rotate:180deg;animation-delay:calc(var(--arrival) + .47s)}
+  .prize i {
+    position:absolute;inset:0;--drift:61%;--lift:-78%;--spin:294deg;
+    opacity:0;animation:prizeChip 1.03s ease-out calc(var(--arrival) + 55ms);
+  }
+  .prize i:nth-of-type(n+3) {
+    --drift:76%;--lift:-55%;animation-delay:calc(var(--arrival) + .4s);animation-duration:1.17s;
+  }
+  .prize i:nth-of-type(even) {--spin:-317deg;scale:-1 1}
+  .prize i:before {
+    content:"";position:absolute;top:50%;left:50%;translate:-50% -50%;
+    width:clamp(10px,1.15vw,22px);aspect-ratio:1;border-radius:50%;border:1px solid #ffecac;
+    background:radial-gradient(circle,#ffe89b 22%,#ae5c13 24% 30%,#ffbd39 32% 49%,transparent 51%),
+      repeating-conic-gradient(#fff3c3 0deg 16deg,#e39923 16deg 45deg);
+    box-shadow:0 1.5px #9c5319,0 0 .38em #ffe788ad;
+  }
+  @keyframes prizeBurst {
+    from {opacity:0;transform:scale(.58)}
+    20% {opacity:1;transform:scale(var(--spread))}
+    to {opacity:0;transform:scale(.9)}
+  }
+  @keyframes prizeRays {
+    from {opacity:0;transform:rotate(-14deg) scale(.6)}
+    24% {opacity:1}
+    to {opacity:0;transform:rotate(18deg) scale(var(--spread))}
+  }
+  @keyframes prizeStars {
+    from {opacity:0;transform:scale(.47)}
+    16%,41% {opacity:1}
+    72% {opacity:.62}
+    to {opacity:0;transform:scale(var(--spread))}
+  }
+  @keyframes prizeChip {
+    from {opacity:0;transform:translate(32%,-10%) rotate(0)}
+    20% {opacity:1}
+    40% {transform:translate(var(--drift),var(--lift)) rotate(124deg)}
+    60% {opacity:1}
+    to {opacity:0;transform:translate(calc(var(--drift) + 9%),58%) rotate(var(--spin)) scale(.66)}
+  }
+}

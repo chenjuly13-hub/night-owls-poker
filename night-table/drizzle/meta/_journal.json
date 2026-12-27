@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797614060979,
+      "tag": "0000_nasty_silhouette",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797619760417,
+      "tag": "0001_curly_luminals",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797622133946,
+      "tag": "0002_dusty_puppet_master",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798105000000,
+      "tag": "0003_presence_and_indexes",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+/* Use the same physical anchors for a player and the chair they leave. */
+.arena .openSeat {
+  position:absolute;left:var(--seat-x);top:var(--seat-y);translate:-50% -50%;z-index:2;
+  display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;
+  min-width:46px;min-height:44px;line-height:1.15;white-space:nowrap;
+  padding:5px 9px;color:#bdd0d8;border:1px dashed #b1d8e36b;border-radius:16px;
+  background:linear-gradient(160deg,#1a3849ed,#0b2534e8);
+  box-shadow:0 3px 8px #01162847,inset 0 1px #ffffff12;
+  font-size:12px;font-weight:600;touch-action:manipulation;
+}
+.arena .openSeat svg {width:19px;height:19px;stroke-width:1.65}
+.arena .openSeat.available {
+  color:#fff2c6;border:1px solid #f5d38f;background:linear-gradient(165deg,#21534f,#10313c);
+  box-shadow:0 0 0 3px #efc37025,0 3px 9px #03131891,inset 0 1px #ffffff30;
+}
+.arena .openSeat.available svg {color:#ffdc91;stroke-width:2.5}
+.arena .openSeat:enabled:is(:focus-visible,:hover) {border-color:#ffdf9e;color:#ffecbe}
+/* An all-in player may have given up the chair before the showdown. */
+.game .dock .showHands>[data-unseated] .rCards {display:inline-flex;flex:none;gap:2px}
+.game .dock .showHands>[data-unseated] .rCards b {font-size:clamp(11px,1cqw,16px);min-width:0;padding:1px 3px;line-height:1.15}
+.game .dock .showHands>[data-unseated] {gap:2px;min-width:0}
+.game .dock .showHands>[data-unseated]>b {white-space:nowrap}
+.game .dock .showHands.crowded:has([data-unseated]) {overflow-y:auto;grid-auto-rows:minmax(min-content,1fr)}
+.game .dock .showHands.crowded>[data-unseated] {flex-direction:row;flex-wrap:wrap}
+.gameTop .mode .shortFlag {
+  display:inline-block;color:#ffe3a6;background:#76532d73;border:1px solid #e6bf7966;
+  font-size:.9em;font-style:normal;padding:.2em .36em;margin-right:.38em;border-radius:.4em;line-height:1.08;
+}
+@media(min-width:760px) and (min-height:535px) and (min-aspect-ratio:6/5) {
+  .arena .openSeat {
+    top:var(--sy);left:var(--sx);border-radius:50%;padding:0;
+    width:clamp(50px,min(5.3cqw,10cqh),96px);height:auto;aspect-ratio:1;
+    gap:.18em;font-size:clamp(11px,min(.96cqw,1.7cqh),17px);
+  }
+  .arena .openSeat svg {width:1.68em;height:1.68em}
+  .arena .openSeat.available span {font-size:.92em}
+  .game .arena .seat[data-edge=hero]:not(.mine) .badge {top:95%}
+  .game .arena .seat[data-edge=hero]:not(.mine) .hand {top:78%}
+  .game .arena .seat[data-edge=hero]:not(.mine) .tag {top:95%;left:42%;translate:-100% -50%}
+  .shell:has(.game) .gameTop:has(.shortFlag):has(.dissolveRoom) .matchName {display:none}
+}
+@media(max-width:759px),(max-height:534px),(aspect-ratio < 6/5) {
+  .arena .openSeat {flex-direction:row;gap:4px;padding:5px 8px;border-radius:24px;min-height:34px;font-size:11px}
+  .arena .openSeat.available {min-height:38px}
+  .arena .openSeat::after {content:"";position:absolute;inset:-5px -2px}
+  .arena .openSeat svg {width:15px;height:15px}
+  .game .arena .seat.mine .who b {font-size:clamp(10px,2.87vw,13px)}
+  .game .dock .waiting.watchBar {gap:6px}
+  .game .dock .waiting.watchBar>span {font-size:13px}
+}
+@media(max-height:534px) and (orientation:landscape) {
+  .game .arena .seat.mine .who b {font-size:clamp(10px,2.9svh,12px)}
+  .arena .openSeat,.arena .openSeat.available {min-height:28px;padding:4px 8px}
+}

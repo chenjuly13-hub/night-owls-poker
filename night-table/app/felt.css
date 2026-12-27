@@ -1,0 +1,187 @@
+/* Common table materials, miniature and wide layouts */
+.shell .panel {
+  border-radius:18px;border-color:var(--hud-line);background:var(--hud-glass);
+  box-shadow:inset 0 1px #ffeecd27,0 18px 60px #020c17ab;
+}
+.shell .panel .choices button[aria-pressed=true] {
+  color:#ffe2a2;border-color:#f2cc7b;background:linear-gradient(#5a5141,#383a38);
+}
+.game .arena .pot b {color:inherit}
+.potStacks {display:flex;align-items:flex-end}
+.potStacks .chipBank,.bestFive,.clockDial,.raisePicker,.game .actions .big.placeBet,.handName,.blindMarker,.showRibbon {display:none}
+.game .dock .presets button:enabled:hover {border-color:#f9d58a}
+.game .tag.allin {background:linear-gradient(#cd462e,#861c27);color:#fff4cb;border:1px solid #ffb052}
+.game .winner .badge:before,.game .flying.award .stack:after {
+  content:'';position:absolute;inset:-30%;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(from 6deg,#ffce5d66 0deg,transparent 7deg 18deg);
+  mask:radial-gradient(ellipse,black 20%,transparent 70%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .game .winner .badge:before,.game .flying.award .stack:after {animation:glint 3s ease-out both}
+  .game .tag.allin {animation:ignition .64s 2 alternate both}
+  .game .potStacks {animation:chipDrop .25s ease-out}
+  .game .hand.exposed .card {animation:showPaper .38s ease-out backwards}
+  .game .hand.exposed .card:last-child {animation-delay:.09s}
+}
+@keyframes chipDrop {from {transform:translateY(-5px);opacity:.3}}
+@keyframes ignition {from {box-shadow:0 0 3px 1px #ff7b46}to{box-shadow:0 0 15px 4px #f85d29}}
+@keyframes glint {from {scale:.7;rotate:-38deg;opacity:0}25%{opacity:1}to {scale:1.4;rotate:35deg;opacity:.45}}
+@keyframes showPaper {from{rotate:y 88deg;opacity:.5}to{rotate:y 0deg;opacity:1}}
+
+/* Wide table. The playing surface is the common size container, including
+   on extra wide monitors. The header and chat stay at the viewport edges. */
+@media(min-width:760px) and (min-height:535px) and (min-aspect-ratio:6/5){
+  .shell:has(.game) {
+    --u:min(1vw,1.98dvh);--edge:calc(1.65 * var(--u));--gap:calc(.85 * var(--u));
+    --bar:clamp(32px,calc(3 * var(--u)),52px);
+  }
+  .shell .game {position:relative;display:block;height:100dvh;min-height:0;padding:0}
+  .game .play,.game .dock {
+    position:absolute;inset:0;margin:auto;width:min(100%,198dvh);height:min(100%,74vw);
+    padding:0;display:block;container-type:size;
+  }
+  .game .play .arena {
+    position:absolute;left:5.45%;top:12.08%;width:89.1%;height:73.25%;max-height:none;
+    border-radius:100vmax;background:none;box-shadow:none;padding:0;
+  }
+  .game .arena .board {top:49.2%;left:50%;width:43%;height:27.2%;justify-content:center;gap:0}
+  .game .arena .flop {font-size:min(5.86cqw,10.25cqh);gap:.147em}
+  .game .arena .board .pot {
+    position:absolute;top:0;left:50%;translate:-50% -55%;gap:.5em;min-width:30%;justify-content:center;font-weight:700;
+  }
+  .game .arena .board .pot b {font:inherit}
+  .game .potStacks {position:absolute;bottom:116%;left:50%;translate:-50%;pointer-events:none}
+  .game .potStacks>.stack {display:none}
+  .game .potStacks .chipBank {display:flex}
+  .game .arena .board .stage {
+    position:absolute;bottom:0;left:50%;translate:-50% 52%;background:var(--plate);
+    gap:.66em;padding:0 .92em;letter-spacing:.08em;border-radius:10px;
+  }
+  .game .arena .board .stage b {font-size:inherit}
+  .game .play .arena .seat {
+    position:absolute;inset:0;transform:none;display:block;pointer-events:none;z-index:auto;
+  }
+  .game .play .arena .seat .badge {
+    position:absolute;top:var(--sy);left:var(--sx);translate:-50% -50%;pointer-events:auto;
+    background:none;border:none;box-shadow:none;padding:0;width:min(8cqw,14.6cqh);
+    display:grid;grid-template-columns:100%;gap:0;justify-items:center;border-radius:0;z-index:2;
+    --rim:var(--edge-metal);--type:max(12px,min(1.16cqw,2.18cqh));font-size:var(--type);
+  }
+  .game .play .arena .seat.folded .badge {--rim:#8095ab}
+  .game .arena .badge .avatar {
+    width:81%;box-shadow:0 0 0 1px #122231,0 5px 9px #050c1d9a;
+    border:min(.32cqw,.55cqh) solid var(--rim);
+  }
+  .game .arena .badge .who {
+    width:100%;padding:.21em .15em .24em;margin-top:-1.24em;line-height:1.22;
+    background:var(--plate);border:1.6px solid var(--rim);
+    position:relative;
+  }
+  .game .arena .badge .who b,.game .arena .badge .who span {font-size:var(--type);font-weight:650}
+  .game .arena .badge .who .longName {font-size:.8em}
+  .game .arena .badge small {top:45%;right:0;font-size:.7em;padding:0 .31em}
+  .game .arena .seat .dealer {left:-.2em;bottom:2.42em;width:1.86em;height:1.86em;font-size:.86em}
+  .game .arena .seat.mine .dealer {left:auto;right:-.94em;bottom:.8em}
+  .game .arena .seat.mine .badge {width:11cqw}
+  .game .arena .seat.mine .badge .avatar {display:none}
+  .game .arena .seat.mine .badge .who {margin:0}
+  .game .play .arena .seat:is(.active,.winner) .badge {--rim:#ffe293}
+  .game .arena .seat:is(.winner,.active) .who,.game .arena .seat.active .avatar {
+    box-shadow:0 0 0 1px #fbd766,0 0 1em #ffca4fbb,inset 0 0 .9em #fee39230;
+  }
+  .game .arena .clockDial {
+    position:absolute;right:94%;top:50%;translate:0 -50%;
+    border-radius:50%;border:2px solid #efd279;display:grid;place-items:center;z-index:3;
+  }
+  .game .arena .countdown {z-index:3}
+  .game .arena .seat .tag {
+    top:var(--sy);left:var(--sx);translate:-50% min(4.25cqw,7.7cqh);
+    z-index:3;line-height:1.4;padding:1px .63em;font-size:max(11px,min(1.05cqw,1.93cqh));
+    border-radius:.46em;min-width:0;
+  }
+  .game .arena .seat.mine .tag {translate:-100% -50%;left:40%}
+  .game .arena .seat.mine.active .tag {display:none}
+  .game .arena .seat.folded .badge {opacity:.66;filter:saturate(.55)}
+  .game .arena .seat .hand {
+    position:absolute;top:var(--hy);left:var(--hx);translate:-50% -50%;margin:0;
+    font-size:min(2.65cqw,4.5cqh);rotate:var(--yaw);gap:0;
+  }
+  .game .arena .seat:not(.mine) .hand:not(.exposed) .card+ .card {margin-left:-.46em}
+  .game .arena .seat.mine .hand {font-size:min(5.58cqw,9.75cqh);gap:.11em;z-index:1}
+  .game .arena .seat.mine .card+ .card {margin-left:0}
+  .game .arena .seat .hand.exposed {rotate:0deg;gap:.08em;font-size:min(2.98cqw,5.2cqh)}
+  .game .handName {
+    display:block;position:absolute;bottom:0;left:50%;translate:-50% 84%;
+    font-size:max(11px,1cqw);background:#13283bf5;border:1px solid #e2ba78;white-space:nowrap;
+    border-radius:.5em;padding:.01em .56em;color:#fff1cd;
+  }
+  .game .arena .pad {left:var(--bx);top:var(--by)}
+  .game .arena .pad .pile {
+    background:none;box-shadow:none;border:0;font-size:max(13px,min(1.26cqw,2.25cqh));
+    padding:0;color:#fffbec;gap:.21em;text-shadow:0 2px 4px #001914;
+  }
+  .game .arena .pad .pile .stack {font-size:1.72em}
+
+  .shell:has(.game) :is(.tools,.gameTop),.game .dock .dockTop {
+    top:var(--edge);gap:var(--gap);line-height:1.1;
+  }
+  .shell:has(.game) :is(.tools .tool,.gameTop .tool,.gameTop .mode,.dockTop button,.dockTop .seatMenu>b) {
+    height:var(--bar);min-width:var(--bar);padding:0;border-radius:calc(.2 * var(--bar));gap:.34em;
+    background:var(--hud-glass);border:1px solid var(--hud-line);
+    box-shadow:inset 0 1px #d5e3fa12,0 2px 5px #03111e52;
+    color:#e5eff9;font-size:clamp(12px,calc(var(--u)*1.08),19px);
+  }
+  .shell:has(.game) :is(.gameTop .mode,.dockTop button,.dockTop .seatMenu>b) {padding:0 .77em}
+  .shell:has(.game) .gameTop .mode {display:flex;align-items:center}
+  .shell:has(.game) .gameTop .mode span {margin-left:0}
+  .shell:has(.game) .gameTop .mode span:not(.matchName) {margin-left:.48em;padding-left:.78em;border-left:1px solid #d9edff5e}
+  .shell:has(.game) .tools span {display:none}
+  .shell:has(.game) .gameTop .dissolveRoom {min-height:var(--bar);padding:0 .7em;font-size:clamp(12px,1vw,16px);border-radius:8px}
+  .shell:has(.game) .gameTop .dissolveRoom svg {display:none}
+  .game .dock {pointer-events:none;z-index:3}
+  .game .dock .dockTop {
+    position:fixed;display:flex;right:calc(var(--edge) + (var(--bar) + var(--gap)) * 2);
+    z-index:4;margin:0;padding:0;
+  }
+  .shell:has(.tools .tool:nth-child(3)) .game .dock .dockTop {right:calc(var(--edge) + (var(--bar) + var(--gap)) * 3)}
+  .game .dock .seatMenu {gap:var(--gap)}
+  .game .dock .seatMenu>b {display:flex;align-items:center}
+  .game .dock .dockTop>span {display:none}
+  .game .dock :is(button,input,.waiting,.settled,.showHands) {pointer-events:auto}
+  .game .dock :is(.actionBox,.waiting,.settled,.showHands) {
+    position:absolute;width:44%;height:var(--decision);bottom:var(--decision-space);left:26.5%;min-height:0;
+  }
+  .game .dock .actionBox {display:block}
+  .game .dock .actions .big.placeBet {display:flex}
+  .game .dock .actions .big.custom {display:none}
+  .game .dock .presets .stack {display:none}
+  .game .raisePicker input::-webkit-inner-spin-button {appearance:none}
+  .game .dock .customize,.game .dock .callWarning {
+    position:absolute;left:104%;width:59%;height:11.9cqh;bottom:-1.22cqh;
+    border:1px solid var(--hud-line);padding:.55cqh .7cqw;border-radius:10px;
+    font-size:max(12px,1cqw);pointer-events:auto;
+  }
+  .game .dock .customize {display:grid;grid-template-rows:1fr 1fr;gap:0}
+  .game .dock .amountEditor,.game .dock .limits {height:4.3cqh;justify-content:center}
+  .game .dock .amountEditor input[type=number] {height:100%;font-size:max(13px,1.24cqw)}
+  .game .dock .amountEditor button {height:100%;width:3.4cqw}
+  .game .dock .limits {display:flex;flex-direction:column;gap:0;min-width:0}
+  .game .dock .limits div {width:100%}
+  .game .dock .limits button {font-size:max(11px,.96cqw)}
+  .game .dock .limits input {height:1.9cqh}
+  .game .dock .actions .confirm {line-height:1.2}
+  .game .dock .actions .confirm small {font-size:max(11px,1cqw)}
+  .game .dock .waiting,.game .dock .settled {font-size:max(13px,min(1.25cqw,2.27cqh));border-radius:.72em}
+  .game .dock .wins {max-height:100%;line-height:1.25}
+  .game .dock .dealControls button,.game .dock .waiting .quiet {height:5.9cqh;font-size:max(12px,1.1cqw);padding:0 1em}
+  .game .dock .showHands {height:9cqh;bottom:1cqh;gap:3px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+  .game .dock .showHands>div {display:flex;flex-direction:row;line-height:1;gap:.4em;border-radius:.47em}
+  .game .dock .showHands b,.game .dock .showHands span {font-size:max(11px,1cqw)}
+  .game .dock .showHands .rCards {display:none}
+  .game .dock .showHands>div>span {max-width:54%}
+}
+@media(min-width:760px) and (max-width:1060px) and (min-height:535px) and (min-aspect-ratio:6/5){
+  .shell:has(.game) .gameTop .mode .matchName,.game .dockTop button svg {display:none}
+  .game .arena .seat .tag {translate:-50% 4.75cqw}
+  .game .arena .seat.mine .tag {translate:-100% -50%}
+}

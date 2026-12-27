@@ -1,0 +1,131 @@
+/* Material palettes are shared by the table, home screen and settings samples. */
+[data-skin=club] {
+  --sc:radial-gradient(ellipse,#227b73 0%,#103a43a6 52%,#0513235e),var(--wall),#0c2837;
+  --hud-glass:linear-gradient(150deg,#224956f7,#0c2432f5);--db:linear-gradient(#153a43,#0a1f2b);
+  --dc:linear-gradient(#27505a,#12323f);--hud-btn:linear-gradient(#34636d,#1d424e);
+  --hud-in:#091e2b;--hud-line:#b2dfd157;
+  --metal:linear-gradient(#fff1c4,#f4d08a 45%,#c49147);--edge-metal:#d4bd84;--cash:#ffdf99;
+  --plate:linear-gradient(155deg,#22525a,#0a333b 58%,#092432);
+}
+[data-skin=walnut] {
+  --sc:radial-gradient(ellipse at 50% 26%,#974e1b7a,transparent 58%,#0f070573),var(--wall),#2a150e;
+  --hud-glass:linear-gradient(160deg,#483023fa,#20120df7);--db:linear-gradient(#342019,#190e0a);
+  --dc:linear-gradient(#482e20,#291810);--hud-btn:linear-gradient(#5e3e2c,#361d14);
+  --hud-in:#1a0d09;--hud-line:#e4be7e66;
+  --metal:linear-gradient(#ffedc9,#f8c68c 45%,#bc7339);--edge-metal:#e4ad70;--cash:#ffd49a;
+  --plate:linear-gradient(155deg,#613825,#3c2017 58%,#21120d);
+}
+[data-skin=harbour] {
+  --horizon:min(27vw,28dvh);
+  --moon-place:left 5.1vw top 9dvh/min(8.8vw,15dvh);
+  --sea:var(--wall) center top calc(var(--horizon) - 1px)/100% clamp(180px,50vw,52dvh) no-repeat,#081a30;
+  --sc:var(--crescent) var(--moon-place) auto no-repeat,var(--night-sky) top/100% var(--horizon) no-repeat,var(--sea);
+  --hud-glass:linear-gradient(160deg,#1a3e60f7,#0b192ef7);--db:linear-gradient(#132e4d,#091629);
+  --dc:linear-gradient(#22496d,#122c48);--hud-btn:linear-gradient(#315a82,#193755);
+  --hud-in:#071323;--hud-line:#9bc4e85c;
+  --metal:linear-gradient(#f3feff,#c4e7ff 45%,#78aacc);--edge-metal:#9bcde3;--cash:#acecff;
+  --plate:linear-gradient(155deg,#255a79,#143657 58%,#0b203c);
+}
+[data-skin=vip] {
+  --sc:radial-gradient(ellipse,#432c1359 12%,#07080b24 72%,#0006),var(--wall),#15151b;
+  --hud-glass:linear-gradient(160deg,#28272af7,#101013fa);--db:linear-gradient(#201f23,#0b0a0d);
+  --dc:linear-gradient(#2e2c30,#17161b);--hud-btn:linear-gradient(#3e3a39,#211f25);
+  --hud-in:#0b0b0e;--hud-line:#eab76375;
+  --metal:linear-gradient(#fff3bf,#ffcc62 45%,#b47526);--edge-metal:#e8b654;--cash:#ffda81;
+  --plate:linear-gradient(135deg,#393534,#1d1b1d 48%,#0c0b0d);
+}
+.shell {background:var(--sc)}
+.shell .home,.shell .game {background:none}
+@media(max-aspect-ratio:11/10) {
+  .shell[data-skin=harbour] {--moon-place:right 26% top 12px/min(14vw,74px)}
+}
+@media(min-width:361px) and (max-aspect-ratio:11/10) {
+  .shell[data-skin=harbour]:has(.home) {
+    --horizon:23.5vw;
+    --sc:linear-gradient(#0a18394d,transparent 18%),url('/table-harbour-sky.webp') center top/100% auto no-repeat,var(--sea);
+  }
+}
+@media(max-width:360px) and (orientation:portrait) {
+  .shell[data-skin=harbour]:has(.home) {--moon-place:left 46% top 10px/13vw}
+}
+@media(max-height:534px) and (orientation:landscape) {
+  .shell[data-skin=harbour] {--moon-place:left 2.2vw top 9dvh/14dvh}
+}
+.shell[data-skin=vip] .game .arena .board .pot {background:var(--plate);border-color:#e9b764cf;color:#ffebc2;text-shadow:0 1px 2px #000c}
+.shell[data-skin=vip] .game .arena .board .pot b {color:#fff4d1}
+.shell .panel :is(input:not([type=range]),.choices button:not([aria-pressed=true]),.matchInfo,.seatPicker button:disabled) {
+  background:var(--hud-in);border-color:var(--hud-line);
+}
+.shell .panel :is(.member,.rStats,.rScores,.rHand,.matchScore,.agentBox,.seatPicker) {
+  background:var(--dc);border-color:var(--hud-line);
+}
+.shell .arena .openSeat:not(.available) {background:var(--dc);border-color:var(--hud-line)}
+.shell .roomChat {--glass:var(--hud-glass);--line:1px solid var(--hud-line)}
+.shell:not([data-skin=club]) .roomChat :is(.chatPanel,.chatPanel input:not([type=range])) {background:var(--hud-in)}
+.shell .roomChat :is(.speech:not(.own) p,.chatChoices:not(.emoji) button,.addressBar select,.quickFaces:after) {background:var(--dc)}
+.oval {position:absolute;inset:0;pointer-events:none;container-type:size;isolation:isolate}
+.oval svg {display:block;width:100%;height:100%;overflow:visible}
+.oval .feltTall {display:none}
+.lobbyOval {inset:12% 5% 14%}
+.oval:before {
+  content:"";position:absolute;inset:4% -4% -10%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#020a0fcb 86%,transparent);
+}
+.oval[data-skin=walnut] {--p:url('/table-walnut.webp');--pm:url('/table-walnut-mobile.webp');--nap:19% 11%}
+.oval[data-skin=harbour] {--p:url('/table-harbour.webp');--pm:url('/table-harbour-mobile.webp');--nap:14% 9%}
+.oval[data-skin=vip] {--p:url('/table-vip.webp');--pm:url('/table-vip-mobile.webp');--nap:14% 8%}
+.oval:not([data-skin=club]):after {
+  content:"";position:absolute;inset:-7.5% -4.5%;background:var(--p) center/100% 100% no-repeat;
+}
+.inlay {
+  position:absolute;inset:0;z-index:1;
+  background:var(--fitting) 35% 4%,var(--fitting) 65% 4%,var(--fitting) 35% 96%,var(--fitting) 65% 96%;
+  background-size:4.2% auto;background-repeat:no-repeat;
+}
+.inlay:after {
+  content:"";position:absolute;inset:0;opacity:.28;
+  background:var(--seal) 21.5% 50%/11% auto no-repeat,var(--seal) 78.5% 50%/11% auto no-repeat;
+}
+.oval:not([data-skin=club]) .inlay:before {
+  content:"";position:absolute;inset:var(--nap);border-radius:99em;
+  background:repeating-linear-gradient(42deg,#ffffff0b 0 1px,transparent 1px 3px);
+  mask:radial-gradient(closest-side,#0002,#0009 85%,transparent);
+}
+@container (aspect-ratio < 6/5) {
+  .oval .feltWide {display:none}
+  .oval .feltTall {display:block}
+  .oval:before {inset:3% -6% -7%}
+  .oval:not([data-skin=club]):after {inset:-4.5% -6%;background-image:var(--pm)}
+  .inlay {
+    background-position:1.5% 36%,98.5% 36%,1.5% 64%,98.5% 64%;
+    background-size:7.4% auto;
+  }
+  .inlay:after {
+    background-position:50% 22%,50% 77%;
+    background-size:min(26cqw,15cqh) auto;
+  }
+  .lobbyOval .inlay:after {background:var(--seal) 50% 87.8%/min(23cqw,10cqh) auto no-repeat}
+  .lobbyOval[data-skin=vip] .inlay:after {background-position:50% 90.5%}
+  .arena:has(.place4 .pile) .inlay:after {background-image:none,var(--seal)}
+  .arena:has(.place0 .pile) .inlay:after {opacity:.16}
+}
+@container (aspect-ratio < 6/5) and (height < 530px) {
+  .lobbyOval .inlay:after {display:none}
+}
+@media(max-aspect-ratio:11/10) {.lobbyOval {inset:9.5% 7.5% 10.5%}}
+@media(min-width:760px) and (min-height:535px) and (min-aspect-ratio:6/5) {
+  .game .dock :is(.customize,.callWarning,.waiting,.settled,.showHands>div:not(.topHand)) {
+    background:var(--dc);border-color:var(--hud-line);
+  }
+  .game .dock :is(.raisePicker button,.amountEditor button) {
+    background:var(--hud-btn);border-color:var(--hud-line);
+  }
+  .game .dock :is(.raisePicker input[type=number],.amountEditor input[type=number]) {
+    background:var(--hud-in);border-color:var(--hud-line);
+  }
+}
+@media(max-width:759px),(max-height:534px),(aspect-ratio < 6/5) {
+  .game .dock :is(.seatMenu button+button,.seatMenu b,.quiet,.amountEditor button) {
+    background:#ffffff14;border-color:var(--hud-line);
+  }
+}

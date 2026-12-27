@@ -1,0 +1,9 @@
+node_modules/
+.local/
+*.sqlite*
+*.db
+*.log
+.env*
+*.pem
+*.key
+.owl-agent-*.json

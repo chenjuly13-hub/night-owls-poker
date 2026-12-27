@@ -1,0 +1,9 @@
+/* One skin print for covered cards, flights and the first frames of a flip. */
+.shell .game :is(.hand .card.back,.movingCards),
+.shell .game .movingCards:after,.shell .game .flop .card.face:after,
+.shell .game .hand .card.flipPocket:after,
+.sampleBack,.sampleBack:after {
+  border:0;padding:0;
+  background:#fff9e9 var(--night-back) center/100% 100% no-repeat;
+  box-shadow:0 .025em #bcad94,0 .065em .105em #00122280;
+}

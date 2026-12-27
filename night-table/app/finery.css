@@ -1,0 +1,52 @@
+.game .movingCards,.game .movingCards:after {height:auto;aspect-ratio:5/7}
+.game .arena .card {width:1em;height:1.4em;border-radius:.082em}
+.cardRank {
+  font-family:"Times New Roman",Times,"Liberation Serif","Noto Serif",serif;
+  font-weight:700;
+  letter-spacing:normal;
+  text-rendering:geometricPrecision;
+}
+:is(.game,.home) .card.face {
+  color:#0e1624;
+  background:linear-gradient(120deg,#fffef9,#fff 42%,#fafafa 93%,#f1eee7);
+  box-shadow:inset 0 .023em #fff, inset 0 -.023em .022em #84776426,
+             0 .023em #dad1bd,0 .041em #a89d87,0 .073em .09em #04151870;
+  text-shadow:none;
+}
+:is(.game,.home) .card.face.red {color:#c31028}
+:is(.game,.home) .card.face.bestCard {
+  background:linear-gradient(135deg,#fff,#fff8de);
+  box-shadow:inset 0 0 0 max(1px,.026em) #ffe798,0 0 0 max(1.3px,.025em) #efb033,
+             0 .04em #af7120,0 0 .2em .018em #ffc857ad,0 .08em .12em #07180e88;
+}
+:is(.game,.home) .card.face.spareCard {filter:brightness(.85) saturate(.68)}
+:is(.game,.home) .card.face > svg {
+  position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
+  shape-rendering:geometricPrecision;overflow:visible;
+}
+
+/* Reuse the printed index at small sizes, leaving the full illustration on wider cards. */
+.game :is(.mine .hand,.flop) .card.face {container:playing-card / inline-size}
+@container playing-card (width < 44px) {
+  .game .deckPrint > :not(.corner) {display:none}
+  .game .deckPrint .corner > g {transform:translate(28px,9px) scale(2,1.9)}
+  .game .deckPrint .corner > path {transform:translate(23px,77px) scale(.54)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* Release the flip layer after the deal, allowing a native-size vector repaint. */
+  .game .flop .card.face,.game .arena .seat .hand.exposed .card {animation-fill-mode:backwards}
+  .game .flop .card.face:after {
+    content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;z-index:1;
+    animation:hidePrint .144s steps(1,end);
+  }
+}
+@keyframes hidePrint {from{opacity:1}to{opacity:0}}
+
+/* Wagers, presets and the award flight share this inlaid edge palette. */
+:is(.game,.home) .stack.amber  {--tone:#f6ab31;--rim:#82390c}
+:is(.game,.home) .stack.blue   {--tone:#458ef0;--rim:#113c80}
+:is(.game,.home) .stack.violet {--tone:#a771eb;--rim:#482474}
+:is(.game,.home) .stack.green  {--tone:#34bf96;--rim:#025844}
+:is(.game,.home) .stack.cherry {--tone:#e94750;--rim:#761528}
+:is(.game,.home) .stack {filter:drop-shadow(.012em .071em .066em #03142494)}
+.stack > svg {display:block;width:100%;height:100%;overflow:visible}
