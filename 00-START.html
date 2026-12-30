@@ -75,7 +75,7 @@ footer a{float:right}
 <nav><div class="inner"><b><em>♠</em>夜猫德州</b><a href="#map"><span>审阅</span>索引</a><a href="#rules"><span>游戏</span>规则</a><a href="#files">素材<span>与测试</span></a><a href="#start"><span>本机</span>试玩</a><a href="02-CODE.html">源码 ↗</a></div></nav>
 <header id="top"><div class="inner">
 <div>
-<div class="eyebrow">项目审阅　 /　 2026.12.27</div>
+<div class="eyebrow">项目审阅　 /　 2026.12.30</div>
 <h1>夜猫德州</h1>
 <p>2 至 8 人无限注德州扑克，支持经典和短牌。对照牌桌截图、算例和代码，逐步核对一手牌从发牌到结算的过程。</p>
 <div class="links"><a href="#rules">阅读玩法与结算 ↓</a><a href="02-CODE.html">浏览源码 ↗</a></div>
@@ -86,7 +86,7 @@ footer a{float:right}
 </div></header>
 <main>
 <section id="map"><div class="kicker">01 / Review</div><h2>审阅索引</h2>
-<p class="note">点击卡片可直接定位到打包时的代码行。上方八张截图来自本机 AI 测试，点击画面可放大。</p>
+<p class="note">点击卡片可直达对应代码行。<a href="review/mobile-reveal/index.html">查看手机秀牌修复前后对照 ↗</a></p>
 <div class="cards"><a href="02-CODE.html#night-table/game/rules.mjs:43"><small>game/rules.mjs:43</small><b>牌型与最佳五张 ↗</b>经典与短牌的牌力差异，顺子与同花判定。</a><a href="02-CODE.html#night-table/game/rules.mjs:124"><small>game/rules.mjs:124</small><b>发牌与行动顺序 ↗</b>两张底牌、单挑庄位、大小盲与翻牌顺序。</a><a href="02-CODE.html#night-table/game/rules.mjs:158"><small>game/rules.mjs:158</small><b>下注与再加注 ↗</b>跟注差额、加注上下限和短额全下。</a><a href="02-CODE.html#night-table/game/rules.mjs:256"><small>game/rules.mjs:256</small><b>退款与边池 ↗</b>按投入分层，处理弃牌筹码、平分和零头。</a><a href="02-CODE.html#night-table/game/room.mjs:156"><small>game/room.mjs:156</small><b>座位与续局 ↗</b>换座、离线后恢复、真实座位轮庄。</a><a href="02-CODE.html#night-table/game/room.mjs:497"><small>game/room.mjs:497</small><b>桌面隐私 ↗</b>区分本人、其他玩家和房主的可见范围。</a><a href="02-CODE.html#night-table/game/room.mjs:302"><small>game/room.mjs:302</small><b>计时与机器人 ↗</b>超时自动行动、机器人思考与外部 Agent。</a><a href="02-CODE.html#night-table/game/bot.mjs:118"><small>game/bot.mjs:118</small><b>机器人决策 ↗</b>手牌强度、位置、底池与难度配置。</a><a href="02-CODE.html#night-table/game/room.mjs:241"><small>game/room.mjs:241</small><b>逐手战报 ↗</b>核对投入、派彩、净输赢和公开牌。</a><a href="02-CODE.html#night-table/app/api/table/route.js:52"><small>app/api/table/route.js:52</small><b>客户端与服务端 ↗</b>牌桌请求、同步、历史记录访问和操作校验。</a><a href="02-CODE.html#night-table/app/table.jsx:246"><small>app/table.jsx:246</small><b>桌面与手机布局 ↗</b>座位渲染、行动控件、牌面和战报入口。</a><a href="02-CODE.html#night-table/game/rules.test.mjs:1"><small>game/rules.test.mjs:1</small><b>规则回归测试 ↗</b>五张牌全量枚举、四千手模拟和分池用例。</a></div></section>
 <section id="rules"><div class="kicker">02 / Rules</div><h2>玩法与结算</h2>
 <p class="note">按游戏实际实现整理　·　仅使用虚拟筹码　·　<a href="01-RULES.md">查看 Markdown 原文</a></p>
@@ -162,6 +162,8 @@ footer a{float:right}
 <li>聊天与行动记录分离，每条最多 80 个字，连续发送至少间隔 650 毫秒，保留最近 40 条。聊天文本与昵称按游戏数据处理。</li>
 <li>对照 <a href="02-CODE.html#night-table/game/room.mjs">客户端视图</a> 的 view、<a href="02-CODE.html#night-table/game/showdown.mjs">摊牌时序</a>、<a href="02-CODE.html#night-table/app/reports.jsx">本局战报</a> 和 <a href="02-CODE.html#night-table/app/api/archive/route.js">历史接口</a>。</li>
 </ul>
+<h3>手机秀牌复核</h3>
+<p><a href="review/mobile-reveal/compare.png">同一手牌的修复前后对照</a>中，顶部玩家亮出两张牌，右上玩家只亮出左牌。分别核对点数、花色和未公开的牌背。自己的选牌标记与点击范围可对照<a href="02-CODE.html#night-table/app/pocket-choice.jsx">交互组件</a>和<a href="02-CODE.html#night-table/app/show-cards.css">手机样式</a>。</p>
 </article>
 <article><h2>07　建议的复核路径</h2>
 <ol>
@@ -173,6 +175,7 @@ footer a{float:right}
 </section>
 <section id="files"><div class="kicker">03 / Files</div><h2>素材与测试</h2>
 <table><thead><tr><th>检查项</th><th>主要内容</th><th>入口</th></tr></thead><tbody>
+<tr><td>手机秀牌</td><td>「秀牌」标签和自己的选牌标记移到牌面外。可对照同一手牌的竖屏、横屏和窄屏画面。</td><td><a href="review/mobile-reveal/index.html">对照</a> · <a href="02-CODE.html#night-table/app/show-cards.css:54">样式</a></td></tr>
 <tr><td>界面与插画</td><td>8 张 WebP、图标、牌背、筹码与 4 套主题。部分图形由代码绘制。</td><td><a href="review/files.csv">清单</a> · <a href="02-CODE.html#night-table/app/skin-art.mjs">主题</a></td></tr>
 <tr><td>音乐与音效</td><td>2 段音乐、3 段筹码实录，男女声动作语音内嵌在 dealer-voice.mjs。</td><td><a href="night-table/public/audio/credits-music.txt">音乐与筹码</a> · <a href="night-table/public/audio/credits-voice.txt">语音</a></td></tr>
 <tr><td>数据库</td><td>4 份 SQL 迁移与结构元数据，未附真实牌局和玩家数据。</td><td><a href="02-CODE.html#night-table/drizzle/0000_nasty_silhouette.sql">迁移</a></td></tr>

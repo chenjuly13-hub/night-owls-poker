@@ -47,10 +47,29 @@
 .game .dock .showHands .topHand>span,.game .dock .showHands .topHand>b {color:#fff2be}
 .game .dock .showHands .topHand svg {flex-shrink:0;fill:#ffc256;stroke:#ffdd88}
 @media(max-width:759px),(max-height:534px),(aspect-ratio < 6/5) {
-  .game .arena .seat .hand .voluntaryLabel {top:-.55em;bottom:auto;translate:-50% 0;font-size:11px;line-height:1.1}
-  .game .arena .seat .hand .voluntaryLabel>span {display:none}
   .game .arena .seat .hand.volunteered.exposed {font-size:clamp(19px,min(6vw,4.58cqh),26px)}
+  /* Keep the two printed corners clear. The side seats put the label
+     toward the rail, away from the board and the cards on either side. */
+  .game .arena .seat .hand.volunteered.exposed .card {transform:none;rotate:none}
+  .game .arena .seat .hand .voluntaryLabel {
+    top:50%;bottom:auto;left:calc(100% + 4px);translate:0 -50%;
+    writing-mode:vertical-rl;text-orientation:upright;pointer-events:none;
+    font-size:clamp(10px,.5em,12px);line-height:1.08;letter-spacing:.04em;
+    padding:.16em .14em;border-radius:.4em;
+  }
+  .game .arena .seat[data-edge=left] .hand .voluntaryLabel {left:auto;right:calc(100% + 4px)}
+  /* When watching, the bottom seat has a neighbour on both sides. */
+  .game .arena .seat[data-edge=hero] .hand .voluntaryLabel {
+    top:auto;bottom:calc(100% + 4px);left:50%;translate:-50% 0;
+    writing-mode:horizontal-tb;padding:.12em .4em;
+  }
+  .game .arena .seat .hand .voluntaryLabel>span {display:none}
   .game .arena .hand:has(.showPick) .card:nth-child(2) {rotate:4deg}
+  /* Only move the check and eye, not the two card-sized tap targets. */
+  .game .arena .hand .showPick i {
+    font-size:clamp(12px,.36em,18px);pointer-events:none;top:auto;
+    bottom:calc(100% + .4em);left:50%;right:auto;translate:-50% 0;
+  }
   .game .hand .showHint {font-size:10px;top:34%;left:calc(100% + .5em);padding:0 .36em}
   .game .arena .seat .who .allInBalance {color:#ffb78e}
   .game .arena .seat.leading .badge :is(.who,.avatar) {box-shadow:none}
@@ -69,6 +88,11 @@
   }
 }
 @media (min-width:520px) and (max-height:534px) and (orientation:landscape) {
+  /* Our wager uses the gap above the cards on a short table. */
+  .game .arena .hand .showPick i {
+    font-size:14px;top:65%;bottom:auto;left:auto;right:calc(100% + 7px);translate:0 -50%;
+  }
+  .game .arena .hand .showPick+.showPick i {left:calc(100% + 7px);right:auto}
   /* Both lower bets sit beside our hand on a horizontal rail. */
   .game .hand .showHint {
     left:calc(50% + var(--my-width) / 2 + 8px);

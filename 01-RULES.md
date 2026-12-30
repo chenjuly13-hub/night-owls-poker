@@ -78,6 +78,10 @@
 - 聊天与行动记录分离，每条最多 80 个字，连续发送至少间隔 650 毫秒，保留最近 40 条。聊天文本与昵称按游戏数据处理。
 - 对照 [客户端视图](night-table/game/room.mjs) 的 view、[摊牌时序](night-table/game/showdown.mjs)、[本局战报](night-table/app/reports.jsx) 和 [历史接口](night-table/app/api/archive/route.js)。
 
+### 手机秀牌复核
+
+[同一手牌的修复前后对照](review/mobile-reveal/compare.png)中，顶部玩家亮出两张牌，右上玩家只亮出左牌。分别核对点数、花色和未公开的牌背。自己的选牌标记与点击范围可对照[交互组件](night-table/app/pocket-choice.jsx)和[手机样式](night-table/app/show-cards.css)。
+
 ## 07　建议的复核路径
 
 1. 先切换经典和短牌，对比同花与葫芦、最小顺子，并确认两种模式下顺子都胜三条。

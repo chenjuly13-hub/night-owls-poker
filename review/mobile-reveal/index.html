@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>夜猫德州 · 手机秀牌对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091e27;color:#f6f1de;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(100% - 30px,844px);margin:22px auto 30px}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between}
+h1{font-size:21px;letter-spacing:.05em;color:#ffe4ad;margin:0}
+small{color:#96b5b9;font-size:13px}
+nav{margin:17px 0 11px}
+button{background:#15333d;color:#c4e8e3;border:1px solid #34535c;padding:8px 14px;border-radius:9px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#b6f4df;color:#0b3031;border-color:#b6f4df;font-weight:700}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;min-width:0}
+figcaption{display:flex;align-items:center;justify-content:space-between;color:#ffe1a2;margin:0 0 6px}
+img{display:block;width:100%;outline:1px solid #375361;border-radius:12px}
+p{color:#b3d6d5;margin:10px 0 17px}
+.wide{grid-template-columns:1fr}
+.solo{grid-template-columns:1fr;max-width:360px;margin:auto}
+@media(max-width:640px){.photos{grid-template-columns:1fr}button{font-size:14px;padding:7px 11px}nav{gap:6px}}
+@media print{
+  nav, #zoom{display:none}
+  main{padding:23px 28px 28px;margin:0 auto;width:100%;max-width:914px}
+  figure+figure{order:-1}
+  figcaption{padding:0 2px 4px;color:#9af2cf;font-size:17px}
+  figure+figure figcaption{color:#c9d2d5}
+}
+</style>
+<main>
+<header><h1>夜猫德州 · 手机秀牌</h1><small>2026.12.30　八人桌本地模拟</small></header>
+<nav aria-label="屏幕尺寸">
+<button aria-pressed="true">竖屏</button><button>横屏</button><button>窄屏</button><button>围观</button>
+</nav>
+<p><span id="note"></span><span id="zoom"> 点截图查看原图。</span></p>
+<section class="photos" aria-live="polite"></section>
+</main>
+<script>
+const samples=[
+ ['390 × 844','390','看顶部的黑桃 2 和方块 10。标签移到右边，左右两侧的玩家也能看清点数。'],
+ ['844 × 390','844','自己的公开标记移至底牌外侧，把上方留给下注筹码。'],
+ ['320 × 568','320','同一手牌的窄屏显示。只秀一张时，另一张仍然扣着。'],
+ ['320 × 545','320','满桌围观。底部座位的标签单独放在两张牌上方，避开相邻名牌。']
+]
+const pane=document.querySelector('section')
+const buttons=[...document.querySelectorAll('nav button')]
+function show(i){
+ const [size,width,caption]=samples[i]
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+ document.querySelector('#note').textContent=caption
+ pane.className='photos'+(i===1?' wide':i===3?' solo':'')
+ pane.replaceChildren()
+ for(const version of i===3?['spectator']:['fixed','previous']){
+  const figure=document.createElement('figure'),label=version==='previous'?'修复前':'修复后'
+  const path=version+'-'+width+'.png'
+  figure.innerHTML='<figcaption><strong>'+label+'</strong><small>'+size+'</small></figcaption><a href="'+path+'"><img alt="'+label+' · '+size+'" src="'+path+'"></a>'
+  pane.append(figure)
+ }
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)))
+show(0)
+</script>
+</html>
